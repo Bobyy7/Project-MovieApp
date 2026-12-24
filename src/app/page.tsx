@@ -7,7 +7,7 @@ import HeaderCard from "@/components/ui/HeaderCard";
 
 export default function Home() {
   return (
-    <div>
+    <div className="">
       <div className="flex justify-between px-8 mt-3.25 pb-3.5 border-b items-center">
         <div className="flex items-center gap-2">
           <div className="w-10 h-10 rounded-[10px] bg-[#9f0712] p-2 flex items-center justify-center text-white">
@@ -27,7 +27,9 @@ export default function Home() {
 
       <div>
         <HeaderCard />
-        <Cards />
+        <div className="px-20">
+          <Cards />
+        </div>
       </div>
     </div>
   );

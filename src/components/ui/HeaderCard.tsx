@@ -2,7 +2,7 @@ import { MovieType } from "@/data/MovieType";
 import { useEffect, useState } from "react";
 
 export default function HeaderCard() {
-  const [movies, setMovies] = useState<MovieType[]>([]);
+  const [movie, setMovie] = useState<MovieType>();
 
   useEffect(() => {
     const getMovies = async () => {
@@ -19,10 +19,28 @@ export default function HeaderCard() {
         "https://api.themoviedb.org/3/movie/popular?language=en-US&page=1",
         options,
       ).then((res) => res.json());
+
       console.log("Data", movieData);
-      setMovies(movieData.results);
+
+      setMovie(movieData.results[0]);
     };
+
+    getMovies();
   }, []);
 
-  return <div></div>;
+  return (
+    <div>
+      {movie ? (
+        <div className="">
+          <img
+            className=""
+            src={`https://image.tmdb.org/t/p/original${movie.poster_path}`}
+            alt=""
+          />
+        </div>
+      ) : (
+        <div></div>
+      )}
+    </div>
+  );
 }

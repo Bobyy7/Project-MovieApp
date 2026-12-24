@@ -31,11 +31,15 @@ export default function Cards() {
       {movies.map((movie) => {
         return (
           <div key={movie.id}>
-            <h2>{movie.title}</h2>
-            <img
-              src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-              alt=""
-            />
+            <div className="w-56.75 h-111.25">
+              <img
+                src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+                alt=""
+              />
+              <div>
+                <h1 className="font-semibold text-[16px]">{movie.title}</h1>
+              </div>
+            </div>
           </div>
         );
       })}
