@@ -1,7 +1,8 @@
+import { MovieType } from "@/data/MovieType";
 import { useEffect, useState } from "react";
 
 export default function Cards() {
-  const [movies, setMovies] = useState([]);
+  const [movies, setMovies] = useState<MovieType[]>([]);
 
   useEffect(() => {
     const getMovies = async () => {
@@ -17,15 +18,27 @@ export default function Cards() {
       const movieData = await fetch(
         "https://api.themoviedb.org/3/movie/popular?language=en-US&page=1",
         options,
-      )
-        .then((res) => res.json())
-        .then((res) => console.log(res))
-        .catch((err) => console.error(err));
+      ).then((res) => res.json());
       console.log("Data", movieData);
+      setMovies(movieData.results);
     };
 
     getMovies();
   }, []);
 
-  return <div></div>;
+  return (
+    <div>
+      {movies.map((movie) => {
+        return (
+          <div key={movie.id}>
+            <h2>{movie.title}</h2>
+            <img
+              src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+              alt=""
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
 }
