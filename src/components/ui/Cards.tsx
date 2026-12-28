@@ -28,10 +28,10 @@ export default function Cards() {
   }, []);
 
   return (
-    <Link href={`/detail/${movies.id}`} className="flex flex-wrap gap-5">
+    <div className="flex flex-wrap gap-5 px-25">
       {movies.map((movie) => {
         return (
-          <div key={movie.id}>
+          <Link href={`/detail/${movie.id}`} key={movie.id}>
             <div className="w-56.75 h-111.25">
               <img
                 src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
@@ -41,9 +41,9 @@ export default function Cards() {
                 <h1 className="font-semibold text-[16px]">{movie.title}</h1>
               </div>
             </div>
-          </div>
+          </Link>
         );
       })}
-    </Link>
+    </div>
   );
 }

@@ -1,7 +1,44 @@
+"use client";
+import { MovieType } from "@/data/MovieType";
 import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const Detail = () => {
   const params = useParams();
-  return <div>Detailid {params.id}</div>;
+  const [movie, setMovie] = useState<MovieType>();
+  const options = {
+    method: "GET",
+    headers: {
+      accept: "application/json",
+      Authorization:
+        "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI3NzkxZGVkOGQyOTFhNWExYTllYTAzNWU3YTUzNDU3MyIsIm5iZiI6MTc5Nzk5MTkzNS40NjUsInN1YiI6IjZiMmIyZGZmMDFiYmNlYjFjZWJjNjc2MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.0np3ixMpI4sMS1rxlEXizJNFVETR5swnuBUbBS2W1I0",
+    },
+  };
+  useEffect(() => {
+    const getMovie = async () => {
+      if (params.id) {
+        const movieData = await fetch(
+          `https://api.themoviedb.org/3/movie/${params.id}?language=en-US`,
+          options,
+        ).then((res) => res.json());
+        console.log("movie data", movieData);
+        setMovie(movieData);
+      }
+    };
+    getMovie();
+  }, [params]);
+
+  return (
+    <div>
+      <img
+        src={`https://image.tmdb.org/t/p/original${movie?.backdrop_path}`}
+        alt=""
+      />
+      <img
+        src={`https://image.tmdb.org/t/p/w500${movie?.poster_path}`}
+        alt=""
+      />
+    </div>
+  );
 };
 export default Detail;
