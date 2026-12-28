@@ -1,4 +1,5 @@
 import { MovieType } from "@/data/MovieType";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function Cards() {
@@ -27,7 +28,7 @@ export default function Cards() {
   }, []);
 
   return (
-    <div>
+    <Link href={`/detail/${movies.id}`} className="flex flex-wrap gap-5">
       {movies.map((movie) => {
         return (
           <div key={movie.id}>
@@ -43,6 +44,6 @@ export default function Cards() {
           </div>
         );
       })}
-    </div>
+    </Link>
   );
 }
