@@ -1,8 +1,8 @@
 "use client";
-import { Movies } from "@/data/MovieData";
 import { MovieType } from "@/data/MovieType";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Clock } from "lucide-react";
 
 const Detail = () => {
   const params = useParams();
@@ -44,7 +44,10 @@ const Detail = () => {
           <h1 className="text-4xl">{movie?.title}</h1>
           <div className="flex gap-10">
             <p>{movie?.vote_average}</p>
-            <p>{`${movie?.runtime} min`}</p>
+            <p className="flex gap-2">
+              <Clock className="w-4" />
+              {`${movie?.runtime} min`}
+            </p>
             <p></p>
           </div>
         </div>
