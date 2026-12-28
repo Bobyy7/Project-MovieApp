@@ -3,6 +3,7 @@ import { MovieType } from "@/data/MovieType";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Clock } from "lucide-react";
+import Link from "next/link";
 
 const Detail = () => {
   const params = useParams();
@@ -31,6 +32,7 @@ const Detail = () => {
 
   return (
     <div>
+      <Link href={`/`}>Back to the main Page</Link>
       <img
         src={`https://image.tmdb.org/t/p/original${movie?.backdrop_path}`}
         alt=""
