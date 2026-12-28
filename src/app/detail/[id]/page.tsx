@@ -1,4 +1,5 @@
 "use client";
+import { Movies } from "@/data/MovieData";
 import { MovieType } from "@/data/MovieType";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -34,10 +35,20 @@ const Detail = () => {
         src={`https://image.tmdb.org/t/p/original${movie?.backdrop_path}`}
         alt=""
       />
-      <img
-        src={`https://image.tmdb.org/t/p/w500${movie?.poster_path}`}
-        alt=""
-      />
+      <div className="flex">
+        <img
+          src={`https://image.tmdb.org/t/p/w200${movie?.poster_path}`}
+          alt=""
+        />
+        <div className="flex flex-col">
+          <h1 className="text-4xl">{movie?.title}</h1>
+          <div className="flex gap-10">
+            <p>{movie?.vote_average}</p>
+            <p>{`${movie?.runtime} min`}</p>
+            <p></p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

@@ -13,4 +13,6 @@ export type MovieType = {
   video: false;
   vote_average: number;
   vote_count: number;
+  runtime: number;
+  genres: number;
 };
