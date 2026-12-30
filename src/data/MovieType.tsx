@@ -16,3 +16,8 @@ export type MovieType = {
   runtime: number;
   genres: number;
 };
+
+export type GenresType = {
+  id: number;
+  name: string;
+};
