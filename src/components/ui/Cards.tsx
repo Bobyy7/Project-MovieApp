@@ -13,9 +13,6 @@ export default function Cards() {
         "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI3NzkxZGVkOGQyOTFhNWExYTllYTAzNWU3YTUzNDU3MyIsIm5iZiI6MTc5Nzk5MTkzNS40NjUsInN1YiI6IjZiMmIyZGZmMDFiYmNlYjFjZWJjNjc2MyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.0np3ixMpI4sMS1rxlEXizJNFVETR5swnuBUbBS2W1I0",
     },
   };
-  const exactGenre = genres.filter((genres) =>
-    movies.genre_ids.includes(genres.id),
-  );
   useEffect(() => {
     const getMovies = async () => {
       const movieData = await fetch(
@@ -40,21 +37,23 @@ export default function Cards() {
   return (
     <div className="flex flex-wrap gap-5 px-25">
       {movies.map((movie) => {
+        const movieGenres = genres.filter((genre) =>
+          movie.genre_ids.includes(genre.id),
+        );
+
         return (
           <Link href={`/detail/${movie.id}`} key={movie.id}>
             <div className="w-56.75 h-111.25">
               <img
                 src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-                alt=""
+                alt={movie.title}
               />
-              <div>
-                <h1 className="font-semibold text-[16px]">{movie.title}</h1>
-              </div>
+              <h1 className="font-semibold text-[16px]">{movie.title}</h1>
             </div>
-            <div>
-              {exactGenre.genre_ids.map((genre) => {
-                return <div>{genre.name}</div>;
-              })}
+            <div className="flex flex-wrap gap-2">
+              {movieGenres.map((genre) => (
+                <div key={genre.id}>{genre.name}</div>
+              ))}
             </div>
           </Link>
         );

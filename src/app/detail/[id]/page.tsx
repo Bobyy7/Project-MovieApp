@@ -1,13 +1,15 @@
 "use client";
-import { MovieType } from "@/data/MovieType";
+import { MovieType, TrailerType } from "@/data/MovieType";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Clock } from "lucide-react";
+import { Clock, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { TrailerDialog } from "@/components/ui/TrailerDialog";
 
 const Detail = () => {
   const params = useParams();
   const [movie, setMovie] = useState<MovieType>();
+  const [trailer, setTrailer] = useState();
   const options = {
     method: "GET",
     headers: {
@@ -23,7 +25,20 @@ const Detail = () => {
           `https://api.themoviedb.org/3/movie/${params.id}?language=en-US`,
           options,
         ).then((res) => res.json());
+        const trailerData = await fetch(
+          `https://api.themoviedb.org/3/movie/${params.id}/videos?language=en-US`,
+          options,
+        ).then((res) => res.json());
+
         console.log("movie data", movieData);
+
+        const foundTrailer = trailerData.results.find(
+          (trailer: TrailerType) => trailer.type === "Trailer",
+        );
+        console.log("found trailer", foundTrailer);
+        setTrailer(foundTrailer);
+
+        console.log("trailer data ", trailerData);
         setMovie(movieData);
       }
     };
@@ -32,7 +47,9 @@ const Detail = () => {
 
   return (
     <div>
-      <Link href={`/`}>Back to the main Page</Link>
+      <Link href={`/`} className="flex gap-2">
+        <ArrowLeft className="w-4" /> Back to the main Page
+      </Link>
       <img
         src={`https://image.tmdb.org/t/p/original${movie?.backdrop_path}`}
         alt=""
@@ -52,8 +69,14 @@ const Detail = () => {
             </p>
             <p></p>
           </div>
+          <div className="flex flex-wrap gap-2 my-2">
+            {movie?.genres.map((genre) => (
+              <span key={genre.id}>{genre.name} </span>
+            ))}
+          </div>
         </div>
       </div>
+      <TrailerDialog trailer={trailer} />
     </div>
   );
 };

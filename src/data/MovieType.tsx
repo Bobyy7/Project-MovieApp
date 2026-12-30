@@ -14,10 +14,17 @@ export type MovieType = {
   vote_average: number;
   vote_count: number;
   runtime: number;
-  genres: number;
+  genre_ids: number[];
+  genres: GenresType[];
 };
 
 export type GenresType = {
   id: number;
   name: string;
+};
+export type TrailerType = {
+  id: number;
+  title: string;
+  type: string;
+  key: string;
 };
